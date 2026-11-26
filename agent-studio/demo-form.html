@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Demo inbox</title>
+<style>
+body{background:#edf1fb;color:#18233b;font:18px system-ui;padding:12vh 10vw}main{max-width:580px;margin:auto;background:white;padding:48px;border-radius:22px}textarea{box-sizing:border-box;display:block;width:100%;min-height:120px;margin:10px 0 20px;padding:12px;font:inherit;border:1px solid #bcc7df;border-radius:8px}button{border:0;border-radius:8px;background:#243f98;color:white;padding:12px 20px;font:inherit}
+</style></head>
+<body><main><h1>Demo inbox</h1><p>Practice sending a message to this local form.</p>
+<form><label for="message">Message</label><textarea id="message" required></textarea><button id="submit">Submit demo</button></form>
+<p id="receipt" role="status"></p></main>
+<script>
+document.querySelector('form').addEventListener('submit', event => {
+  event.preventDefault();
+  document.querySelector('#receipt').textContent = 'Demo submission received';
+  event.target.hidden = true;
+});
+</script></body></html>

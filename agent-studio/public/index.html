@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Agent Studio</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/studio.css"><script src="/app.js" defer></script></head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><span class="mark" aria-hidden="true">✳</span> Agent Studio</div>
+  <nav aria-label="Product">
+    <a href="/" aria-current="page">Agent workspace</a>
+    <a href="/receptionist.html">Reception desk</a>
+  </nav>
+  <button id="new" class="new">＋ &nbsp; New workspace</button>
+  <button class="new" id="tools">Connectors &amp; tools</button>
+  <div class="team"><h2>Agent team</h2><ul>
+    <li><span class="avatar violet">C</span> Coordinator</li>
+    <li><span class="avatar blue">R</span> Researcher</li>
+    <li><span class="avatar green">W</span> Writer</li>
+    <li><span class="avatar amber">V</span> Reviewer</li>
+  </ul></div>
+  <div class="connection"><i></i><span id="model">Checking connection…</span></div>
+</aside>
+<div class="workspace">
+  <header><strong>Workspace</strong><span id="state" role="status">Ready</span></header>
+  <main>
+    <section class="chat" aria-label="Task conversation">
+      <div id="conversation" class="conversation">
+        <div id="welcome" class="welcome">
+          <div class="hero-icon" aria-hidden="true">✳</div>
+          <h1>What are we working on?</h1>
+          <p>Give your agents a goal. Follow their work and approve browser actions as they happen.</p>
+          <div class="workflow-grid" aria-label="Agent workflows">
+            <button type="button" data-workflow="Research public businesses for [market] in [location]. Use parallel search workers and deliver a CSV with source URLs."><strong>Lead Research</strong><span>Find and export business candidates</span></button>
+            <button type="button" data-workflow="Review [authorized URLs] in parallel. Compare the offerings and pricing with citations, and save a Markdown brief."><strong>Market Analyst</strong><span>Compare competitors and cite evidence</span></button>
+            <button type="button" data-workflow="Draft a follow-up for [audience] about [offer]. Ask the Reviewer to check it and save the approved draft for manual review."><strong>Follow-up Writer</strong><span>Draft outreach for review</span></button>
+            <a href="/receptionist.html"><strong>AI Receptionist</strong><span>Manage inquiries and founder reports</span></a>
+          </div>
+          <button id="demo" class="demo">Run browser demo <span aria-hidden="true">↗</span></button>
+        </div>
+        <div id="events" aria-live="polite"></div>
+      </div>
+      <div id="approval" hidden></div>
+      <form id="composer">
+        <label class="visually-hidden" for="prompt">Task</label>
+        <textarea id="prompt" rows="2" maxlength="12000" placeholder="Ask your agents to work on a task…" required></textarea>
+        <div class="composer-footer"><span id="hint"></span><button id="send" type="submit">Run task <span aria-hidden="true">↑</span></button></div>
+      </form>
+      <div id="error" role="alert" hidden></div>
+    </section>
+    <aside class="inspector" aria-label="Run output">
+      <section><h2>Browser preview</h2><div id="location" class="location">No page open</div>
+      <div class="screen"><img id="screen" alt="Current browser viewport" hidden><p id="no-screen">The browser will appear here when an agent opens a page.</p></div></section>
+      <section><h2>Deliverables</h2><div id="files" class="files">Files from this workspace will appear here.</div></section>
+    </aside>
+  </main>
+</div>
+<dialog id="toolbox" aria-labelledby="tools-title">
+  <div class="tool-header"><h2 id="tools-title">Connectors &amp; tools</h2><form method="dialog"><button class="new">Close</button></form></div>
+  <section>
+    <h3>Lead discovery</h3>
+    <p id="search-state"></p>
+    <form id="leads-form">
+      <label for="lead-queries">Search queries, one per line (up to four)</label>
+      <textarea id="lead-queries" rows="3" placeholder="Independent web design agencies in Pune"></textarea>
+      <div class="tool-actions"><button class="new" id="live-leads">Search public sites</button><button type="button" class="new" id="sample-leads">Try sample data</button></div>
+    </form>
+  </section>
+  <section>
+    <h3>Google Sheets</h3>
+    <p id="sheets-state"></p>
+    <div class="tool-actions"><button class="new" id="connect-google">Connect Google</button><button class="new" id="disconnect-google" hidden>Disconnect</button></div>
+    <form id="sheet-form" hidden>
+      <label for="spreadsheet">Spreadsheet ID</label><input id="spreadsheet" required>
+      <label for="sheet-range">Range</label><input id="sheet-range" value="Sheet1!A1:F50" required>
+      <button class="new">Import as CSV</button>
+    </form>
+  </section>
+  <section>
+    <h3>Phone handoff</h3>
+    <p>Scan a QR to open a draft on your phone. Send or call from your phone.</p>
+    <form id="phone-form">
+      <label for="phone-channel">App</label><select id="phone-channel"><option value="whatsapp">WhatsApp</option><option value="sms">SMS</option><option value="call">Phone dialer</option></select>
+      <label for="phone-number">International number</label><input id="phone-number" type="tel" required placeholder="+919876543210">
+      <label for="phone-message">Draft message</label><textarea id="phone-message" rows="2" maxlength="300"></textarea>
+      <button class="new">Generate QR</button>
+    </form>
+    <div id="phone-result" hidden><img id="phone-qr" width="240" height="240" alt="Scan to open the draft on your phone"><a id="phone-link">Open on this device</a></div>
+  </section>
+  <p id="tool-message" role="status"></p>
+</dialog>
+</body></html>

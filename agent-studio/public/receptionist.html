@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reception Desk · Agent Studio</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/studio.css"><script src="/receptionist.js" defer></script></head>
+<body class="reception">
+<aside class="sidebar">
+  <a class="brand" href="/"><span class="mark" aria-hidden="true">✦</span> Agent Studio</a>
+  <nav aria-label="Product">
+    <a href="/">Agent workspace</a>
+    <a href="/receptionist.html" aria-current="page">Reception desk</a>
+  </nav>
+</aside>
+<div class="workspace">
+<header><strong>Operations / Reception desk</strong><span id="ai-status" role="status"></span></header>
+<main class="desk">
+  <section class="desk-heading"><h1>Reception desk</h1><p>Capture inquiries, manage follow-ups, and share the founder report.</p></section>
+  <section class="reports" aria-labelledby="report-title">
+    <div class="section-head"><h2 id="report-title">Founder report</h2><label>Report date <input type="date" id="day"></label><a class="action" id="download">Export CSV</a></div>
+    <div class="metrics">
+      <section><span>Received</span><strong id="received">—</strong></section>
+      <section><span>Resolved from this day</span><strong id="resolved">—</strong></section>
+      <section><span>High priority still open</span><strong id="highPriorityOpen">—</strong></section>
+      <section><span>Total open backlog</span><strong id="backlog">—</strong></section>
+    </div>
+    <p id="categories"></p>
+  </section>
+  <div class="desk-grid">
+    <section class="desk-card"><h2>Log inquiry</h2><form id="intake">
+      <label for="name">Name</label><input id="name" required maxlength="100" autocomplete="off">
+      <label for="contact">Contact (optional)</label><input id="contact" maxlength="180" autocomplete="off">
+      <label for="channel">Channel</label><select id="channel"><option>Phone</option><option>Email</option><option>Website</option><option>Walk-in</option><option>Other</option></select>
+      <div class="field-row"><div><label for="category">Category</label><select id="category"><option>General</option><option>Sales</option><option>Support</option><option>Booking</option><option>Billing</option></select></div><div><label for="priority">Priority</label><select id="priority"><option>Normal</option><option>High</option></select></div></div>
+      <label for="message">Inquiry details</label><textarea id="message" rows="4" required maxlength="4000"></textarea>
+      <label class="check"><input type="checkbox" id="ai" disabled> Use AI to summarize and route inquiry details</label>
+      <button class="primary" id="save">Save inquiry</button>
+    </form></section>
+    <section class="desk-card"><div class="section-head"><h2>Inbox</h2><label for="filter">Status</label><select id="filter"><option>All</option><option>New</option><option>Following up</option><option>Resolved</option></select></div><div id="inquiries"></div></section>
+  </div>
+  <p id="desk-notice" role="status" aria-live="polite"></p>
+</main></div>
+</body></html>
